@@ -4,6 +4,13 @@ import home from '../assets/mmt/home.webp'
 import prompts from '../assets/mmt/prompts.webp'
 import askCity from '../assets/mmt/ask-city.webp'
 import conceptTripCard from '../assets/mmt/concept-trip-card.webp'
+import conceptDates from '../assets/mmt/concept-dates.webp'
+import conceptFlightsFirst from '../assets/mmt/concept-flights-first.webp'
+import conceptResults from '../assets/mmt/concept-results.webp'
+import conceptFares from '../assets/mmt/concept-fares.webp'
+import conceptList from '../assets/mmt/concept-list.webp'
+import conceptAllFares from '../assets/mmt/concept-all-fares.webp'
+import conceptAiForm from '../assets/mmt/concept-ai-form.webp'
 import askDate from '../assets/mmt/ask-date.webp'
 import working from '../assets/mmt/working.webp'
 import askAirport from '../assets/mmt/ask-airport.webp'
@@ -109,10 +116,16 @@ export const mmt: CaseStudy = {
       psych: 62,
       goal: 1,
       recap: '₹2,500 on the 6th. I was hooked again.',
-      screen: shot(askDate, {
-        alt: 'Myra says fares start from 2,500 rupees and lists the cheapest dates, then asks for a date',
-        highlights: [null, { x: 4, y: 61, w: 92, h: 6.2 }, { x: 4, y: 61, w: 92, h: 6.2 }, { x: 4, y: 81, w: 92, h: 4.2 }],
-      }),
+      recapBeat: 3,
+      screen: shots(
+        [0, shot(askDate, {
+          alt: 'Myra says fares start from 2,500 rupees and lists the cheapest dates, then asks for a date',
+          highlights: [null, { x: 4, y: 61, w: 92, h: 6.2 }, { x: 4, y: 61, w: 92, h: 6.2 }, { x: 4, y: 81, w: 92, h: 4.2 }],
+        })],
+        [4, shot(conceptDates, {
+          alt: 'Concept: Myra lists the cheapest upcoming days, leaves out today because it is almost over, and labels fares as estimates',
+        })],
+      ),
       beats: [
         { kind: 'narration', text: 'I say Bengaluru. Myra replies with a fare overview, and asks for a date.' },
         { kind: 'speech', text: '₹2,500 on the 6th? Yes please, that one.' },
@@ -135,6 +148,7 @@ export const mmt: CaseStudy = {
       psych: 42,
       goal: 1,
       recap: 'All that “work” ended in another question.',
+      recapBeat: 3,
       screen: shots(
         [0, shot(working, {
           alt: 'Myra listing progress steps such as reviewing prices and confirming the fare is still available, which appears twice',
@@ -143,6 +157,9 @@ export const mmt: CaseStudy = {
         [2, shot(askAirport, {
           alt: 'Myra asks about morning or evening flights and offers four options mixing times and airports',
           highlights: [null, null, { x: 4, y: 47.4, w: 92, h: 30.8 }],
+        })],
+        [4, shot(conceptFlightsFirst, {
+          alt: 'Concept: Myra shows Sunday flights straight away, with time and airport as optional filters above the list',
         })],
       ),
       beats: [
@@ -168,15 +185,21 @@ export const mmt: CaseStudy = {
       psych: 30,
       goal: 2,
       recap: 'The ₹2,500 flight became ₹3,489.',
-      screen: shot(result, {
-        alt: 'Myra showing one Alliance Air card at 3,489 rupees, first of five, with a satisfaction survey over the bottom of the screen',
-        highlights: [
-          { x: 4, y: 20.5, w: 92, h: 52 },
-          { x: 12, y: 54.3, w: 58, h: 4.6 },
-          { x: 3, y: 77.4, w: 94, h: 16 },
-          { x: 3, y: 9.8, w: 90, h: 8.4 },
-        ],
-      }),
+      recapBeat: 3,
+      screen: shots(
+        [0, shot(result, {
+          alt: 'Myra showing one Alliance Air card at 3,489 rupees, first of five, with a satisfaction survey over the bottom of the screen',
+          highlights: [
+            { x: 4, y: 20.5, w: 92, h: 52 },
+            { x: 12, y: 54.3, w: 58, h: 4.6 },
+            { x: 3, y: 77.4, w: 94, h: 16 },
+            { x: 3, y: 9.8, w: 90, h: 8.4 },
+          ],
+        })],
+        [4, shot(conceptResults, {
+          alt: 'Concept: a sortable flight list with live fares and a note that the earlier 2,500 rupees was an estimate',
+        })],
+      ),
       beats: [
         { kind: 'narration', text: 'I choose Dabolim. Four messages in, I finally see flights: one card at a time, out of five.' },
         { kind: 'thought', text: '₹3,489? A minute ago the 6th was ₹2,500.', pose: 'srsly' },
@@ -199,10 +222,16 @@ export const mmt: CaseStudy = {
       psych: 22,
       goal: 2,
       recap: '“No additional perks,” it said, beside a cut-off table.',
-      screen: shot(fareTable, {
-        alt: 'A fare table cut off at the right edge, and Myra recommending Super Saver because higher tiers offer no additional perks',
-        highlights: [null, { x: 4, y: 47.7, w: 92, h: 17.6 }, { x: 4, y: 65.8, w: 92, h: 8.8 }],
-      }),
+      recapBeat: 2,
+      screen: shots(
+        [0, shot(fareTable, {
+          alt: 'A fare table cut off at the right edge, and Myra recommending Super Saver because higher tiers offer no additional perks',
+          highlights: [null, { x: 4, y: 47.7, w: 92, h: 17.6 }, { x: 4, y: 65.8, w: 92, h: 8.8 }],
+        })],
+        [3, shot(conceptFares, {
+          alt: 'Concept: Super Saver and Value side by side with cancellation and date change rules, and a recommendation that links to its source',
+        })],
+      ),
       beats: [
         { kind: 'narration', text: '“Book the Alliance Air flight.” Instead of booking, Myra opens a fare table.' },
         { kind: 'thought', text: 'The table runs off the screen. What’s in the other columns?', pose: 'thinking' },
@@ -247,6 +276,7 @@ export const mmt: CaseStudy = {
       psych: 46,
       goal: 1,
       recap: 'One screen, and real flights straight after.',
+      recapBeat: 3,
       screen: shots(
         [0, shot(search, {
           alt: 'The regular flight search form with route, date, travellers and class on one screen',
@@ -255,6 +285,9 @@ export const mmt: CaseStudy = {
         [2, shot(list, {
           alt: 'Flight list with prices by day, sort and filter, and the Ask Myra button covering a fare',
           highlights: [null, null, { x: 3, y: 34.7, w: 94, h: 12.8 }, { x: 76, y: 84.6, w: 22, h: 9.2 }],
+        })],
+        [4, shot(conceptList, {
+          alt: 'Concept: Ask Myra moved into the filter row, so every fare in the list is visible',
         })],
       ),
       beats: [
@@ -265,6 +298,7 @@ export const mmt: CaseStudy = {
           text: 'A form shows every question at once, so I can see it, fix it and go. What took Myra several messages fits in a single glance.',
         },
         { kind: 'thought', text: 'Prices by day, sort, filter, and nearby airports in the same list. Much better.' },
+        { kind: 'speech', text: 'But why is “Ask Myra” sitting on a price?', pose: 'yTho' },
         {
           kind: 'fix',
           pose: 'sippingTea',
@@ -279,6 +313,7 @@ export const mmt: CaseStudy = {
       psych: 58,
       goal: 2,
       recap: 'The options Myra never showed me.',
+      recapBeat: 3,
       screen: shots(
         [0, shot(specialFare, {
           alt: 'Fare options sheet with a special fare at 3,443 rupees including price drop protection, and a note about the airport',
@@ -287,6 +322,9 @@ export const mmt: CaseStudy = {
         [2, shot(fareCards, {
           alt: 'Super Saver at 3,444 rupees is non-refundable while Alliance Value at 11,004 rupees can be cancelled for a fee',
           highlights: [null, null, { x: 10, y: 70, w: 82, h: 4.4 }],
+        })],
+        [4, shot(conceptAllFares, {
+          alt: 'Concept: Myra lists the same fares as the booking page, says which fare it left out, and warns about the airport',
         })],
       ),
       beats: [
@@ -311,6 +349,7 @@ export const mmt: CaseStudy = {
       psych: 56,
       goal: 3,
       recap: 'Three minutes to payment. Not perfect, but done.',
+      recapBeat: 2,
       screen: shots(
         [0, shot(tripSecure, {
           alt: 'Trip Secure insurance offer with yes and no options',
@@ -319,6 +358,9 @@ export const mmt: CaseStudy = {
         [1, shot(payment, {
           alt: 'Payment screen with a total of 3,889 rupees: 3,444 fare plus 445 convenience fee; contact details masked',
           highlights: [null, { x: 3, y: 12.8, w: 94, h: 12.4 }, { x: 8, y: 1.6, w: 17, h: 3 }],
+        })],
+        [3, shot(conceptAiForm, {
+          alt: 'Concept: one typed sentence fills in the normal flight search form, ready to check and search',
         })],
       ),
       beats: [

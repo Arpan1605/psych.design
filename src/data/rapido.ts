@@ -1,8 +1,11 @@
 import type { CaseStudy } from './types'
-import { shot } from '../screens/Shot'
+import { shot, shots } from '../screens/Shot'
 import welcome from '../assets/rapido/welcome.webp'
 import home from '../assets/rapido/home.webp'
 import rideOptions from '../assets/rapido/ride-options.webp'
+import conceptHome from '../assets/rapido/concept-home.webp'
+import conceptRides from '../assets/rapido/concept-rides.webp'
+import conceptOffers from '../assets/rapido/concept-offers.webp'
 import offers from '../assets/rapido/offers.webp'
 import matching from '../assets/rapido/matching-sheet.webp'
 import captain from '../assets/rapido/captain-sheet.webp'
@@ -61,10 +64,16 @@ export const rapido: CaseStudy = {
       psych: 62,
       goal: 1,
       recap: 'My usual places, one tap away.',
-      screen: shot(home, {
-        alt: 'Rapido home screen with search, recent places (blurred) and service cards',
-        highlights: [{ x: 5, y: 17.8, w: 90, h: 6.2 }, { x: 1, y: 25.4, w: 98, h: 23.2 }, { x: 1, y: 25.4, w: 98, h: 23.2 }, { x: 2, y: 86.5, w: 96, h: 13.5 }],
-      }),
+      recapBeat: 3,
+      screen: shots(
+        [0, shot(home, {
+          alt: 'Rapido home screen with search, recent places (blurred) and service cards',
+          highlights: [{ x: 5, y: 17.8, w: 90, h: 6.2 }, { x: 1, y: 25.4, w: 98, h: 23.2 }, { x: 1, y: 25.4, w: 98, h: 23.2 }, { x: 2, y: 86.5, w: 96, h: 13.5 }],
+        })],
+        [4, shot(conceptHome, {
+          alt: 'Concept: the tab bar is docked at the bottom and the Explore row with its labels sits fully above it',
+        })],
+      ),
       beats: [
         { kind: 'narration', text: 'The home screen leads with the one question that matters.' },
         { kind: 'thought', text: 'My usual places are right there. No typing needed.' },
@@ -73,10 +82,11 @@ export const rapido: CaseStudy = {
           title: 'Smart defaults',
           text: 'Recent destinations turn a typed search into one tap for the trips people repeat most.',
         },
+        { kind: 'thought', text: 'Hmm, the tab bar is sitting on top of that bottom row.', pose: 'thinking' },
         {
           kind: 'fix',
           pose: 'sippingTea',
-          text: 'The floating tab bar sits on top of the Explore row, so its labels peek out from behind it. A little more bottom padding would keep content clear of the bar.',
+          text: 'The floating tab bar sits on top of the Explore row, so its labels peek out from behind it. Dock the bar and add bottom padding, so content stays clear of it.',
         },
       ],
     },
@@ -87,10 +97,16 @@ export const rapido: CaseStudy = {
       psych: 50,
       goal: 1,
       recap: 'Eight choices made me stop and compare.',
-      screen: shot(rideOptions, {
-        alt: 'List of eight ride types with prices, Auto selected',
-        highlights: [{ x: 2, y: 17.5, w: 96, h: 63 }, { x: 2, y: 32.6, w: 96, h: 10.4 }, { x: 2, y: 17.5, w: 96, h: 63 }, { x: 2, y: 32.6, w: 96, h: 10.4 }],
-      }),
+      recapBeat: 2,
+      screen: shots(
+        [0, shot(rideOptions, {
+          alt: 'List of eight ride types with prices, Auto selected',
+          highlights: [{ x: 2, y: 17.5, w: 96, h: 63 }, { x: 2, y: 32.6, w: 96, h: 10.4 }, { x: 2, y: 17.5, w: 96, h: 63 }, { x: 2, y: 32.6, w: 96, h: 10.4 }],
+        })],
+        [3, shot(conceptRides, {
+          alt: 'Concept: rides grouped into Bike, Auto and Cab, with Auto expanded and marked as your usual',
+        })],
+      ),
       beats: [
         { kind: 'narration', text: 'I enter my destination, and eight ride types appear at once.' },
         { kind: 'thought', text: 'Bike Lite says fastest and it’s cheaper… but Auto is already selected?', pose: 'yTho' },
@@ -113,10 +129,16 @@ export const rapido: CaseStudy = {
       psych: 36,
       goal: 1,
       recap: 'The offers page told me what I didn’t have.',
-      screen: shot(offers, {
-        alt: 'Offers sheet showing a zero coin balance in red and no coupons available',
-        highlights: [null, { x: 4, y: 15, w: 92, h: 6.2 }, { x: 15, y: 49, w: 70, h: 26 }, { x: 15, y: 49, w: 70, h: 26 }],
-      }),
+      recapBeat: 2,
+      screen: shots(
+        [0, shot(offers, {
+          alt: 'Offers sheet showing a zero coin balance in red and no coupons available',
+          highlights: [null, { x: 4, y: 15, w: 92, h: 6.2 }, { x: 15, y: 49, w: 70, h: 26 }, { x: 15, y: 49, w: 70, h: 26 }],
+        })],
+        [3, shot(conceptOffers, {
+          alt: 'Concept: offers page showing coins this ride will earn and when the next offer unlocks',
+        })],
+      ),
       beats: [
         { kind: 'narration', text: 'Before booking, I tap Offers to look for a discount.', pose: 'puppyEyes' },
         { kind: 'speech', text: 'Zero coins, in red. Thanks for the reminder.' },
