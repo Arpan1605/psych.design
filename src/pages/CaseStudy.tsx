@@ -236,7 +236,7 @@ export function CaseStudy() {
                       emotion: s.emotion,
                       recap: s.recap,
                       screen: s.screen,
-                      lastBeat: s.beats.length - 1,
+                      lastBeat: s.recapBeat ?? s.beats.length - 1,
                       note: note?.kind === 'principle'
                         ? { kind: 'principle' as const, title: note.title, text: note.text }
                         : note?.kind === 'fix'

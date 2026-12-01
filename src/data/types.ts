@@ -26,6 +26,8 @@ export interface Slide {
   frame?: 'phone' | 'card'
   /** Screen component rendered inside the phone frame */
   screen: ComponentType<{ beat: number }>
+  /** Beat whose screen shows on the journey summary (defaults to the last); use it to skip a concept screen */
+  recapBeat?: number
   beats: Beat[]
 }
 

@@ -3,6 +3,7 @@ import { shot, shots } from '../screens/Shot'
 import home from '../assets/mmt/home.webp'
 import prompts from '../assets/mmt/prompts.webp'
 import askCity from '../assets/mmt/ask-city.webp'
+import conceptTripCard from '../assets/mmt/concept-trip-card.webp'
 import askDate from '../assets/mmt/ask-date.webp'
 import working from '../assets/mmt/working.webp'
 import askAirport from '../assets/mmt/ask-airport.webp'
@@ -19,7 +20,7 @@ import payment from '../assets/mmt/payment.webp'
 /**
  * MakeMyTrip: booking a Goa flight with the Myra AI chat, giving up, and booking it by hand.
  * Real screenshots, contact details masked. Prices, quotes and times come from the
- * screenshots; highlight boxes are in % of each one.
+ * screenshots; "concept" images are Arpan's proposed redesigns. Highlight boxes are in % of each one.
  */
 export const mmt: CaseStudy = {
   slug: 'makemytrip-ai-detour',
@@ -76,10 +77,16 @@ export const mmt: CaseStudy = {
       psych: 58,
       goal: 1,
       recap: 'Question one: where am I flying from?',
-      screen: shot(askCity, {
-        alt: 'Myra asks which city to depart from and lists five cities',
-        highlights: [null, { x: 3, y: 33.5, w: 94, h: 37 }],
-      }),
+      recapBeat: 2,
+      screen: shots(
+        [0, shot(askCity, {
+          alt: 'Myra asks which city to depart from and lists five cities',
+          highlights: [null, { x: 3, y: 33.5, w: 94, h: 37 }],
+        })],
+        [3, shot(conceptTripCard, {
+          alt: 'Concept: Myra replies with one trip card, from Bengaluru (nearest to you) to Goa (all airports), date and travellers ready to edit, and a Search flights button',
+        })],
+      ),
       beats: [
         { kind: 'narration', text: 'I tap the prompt. Myra thinks for a moment, then says “Done! Here’s what I’ve put together!”', pose: 'waiting' },
         { kind: 'thought', text: 'Done? What you’ve put together is… a question.', pose: 'yTho' },
@@ -92,6 +99,7 @@ export const mmt: CaseStudy = {
           kind: 'fix',
           text: 'Ask once. Show one small trip card with my nearest city prefilled and the date and travellers ready to edit, then search.',
         },
+        { kind: 'speech', text: 'If only! One card, one tap.', pose: 'clap' },
       ],
     },
     {
