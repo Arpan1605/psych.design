@@ -1,5 +1,6 @@
 import type { CaseStudy } from './types'
 import { rapido } from './rapido'
+import { mmt } from './mmt'
 import { HomeScreen, LoginScreen, DoctorScreen, SlotScreen, FormScreen, DoneScreen } from '../screens/booking/screens'
 
 /**
@@ -116,7 +117,7 @@ export const sampleBooking: CaseStudy = {
 }
 
 /** Case studies shown on the site, in order. */
-export const caseStudies: CaseStudy[] = [rapido]
+export const caseStudies: CaseStudy[] = [rapido, mmt]
 
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug)

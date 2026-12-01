@@ -470,6 +470,8 @@
 .journey-avatar--high { translate: -50% -55%; }
 .journey-avatar--high .journey-bubble { position: absolute; right: calc(100% - 6px); top: 4px; margin: 0; }
 .journey-avatar--high .journey-bubble::after { left: auto; right: -18px; bottom: auto; top: 14px; width: 18px; height: 20px; border: 3px solid #1a1a1a; border-left: 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.journey-avatar--high.journey-avatar--left .journey-bubble { right: auto; left: calc(100% - 6px); }
+.journey-avatar--high.journey-avatar--left .journey-bubble::after { right: auto; left: -18px; border-left: 3px solid #1a1a1a; border-right: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
 .journey-bubble::after {
   content: '';
   position: absolute;
@@ -664,8 +666,6 @@
   /* journey recap bubble: keep it on screen near the edges */
   .journey-avatar--left .journey-bubble { justify-self: start; }
   .journey-avatar--right .journey-bubble { justify-self: end; }
-  .journey-avatar--high.journey-avatar--left .journey-bubble { right: auto; left: calc(100% - 6px); }
-  .journey-avatar--high.journey-avatar--left .journey-bubble::after { right: auto; left: -18px; border-left: 3px solid #1a1a1a; border-right: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
   .journey-thumb { align-items: center; }
   .mini-note { align-self: center; }
   .rail { flex-direction: row; right: 50%; translate: 50% 0; bottom: auto; top: 0.6rem; padding: 4px; gap: 4px; border-radius: 999px; background: rgba(20, 16, 14, 0.92); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }

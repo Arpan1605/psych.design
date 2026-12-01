@@ -48,3 +48,30 @@ export function shot(src: string, { highlights = [], align = 'top', alt }: Optio
   }
   return ShotScreen
 }
+
+/**
+ * Several screenshots in one slide. Each entry is [first beat it appears on, screen].
+ * Beats keep their slide-wide index, so line highlights up with the slide's beats.
+ */
+export function shots(...list: [number, ComponentType<{ beat: number }>][]): ComponentType<{ beat: number }> {
+  function ShotSequence({ beat }: { beat: number }) {
+    let cur = list[0]
+    for (const entry of list) if (beat >= entry[0]) cur = entry
+    const Screen = cur[1]
+    return (
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={cur[0]}
+          style={{ position: 'absolute', inset: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <Screen beat={beat} />
+        </motion.div>
+      </AnimatePresence>
+    )
+  }
+  return ShotSequence
+}

@@ -34,6 +34,13 @@ import aPlus from '../assets/bitmoji/a-plus.webp'
 import dropMic from '../assets/bitmoji/drop-mic.webp'
 import tenTen from '../assets/bitmoji/ten-ten.webp'
 import sleepyCoffee from '../assets/bitmoji/sleepy-coffee.webp'
+import vacation from '../assets/bitmoji/library/vacation.webp'
+import outOfOffice from '../assets/bitmoji/library/out-of-office.webp'
+import confused from '../assets/bitmoji/library/confused-questions.webp'
+import srsly from '../assets/bitmoji/library/srsly.webp'
+import bruh from '../assets/bitmoji/library/bruh.webp'
+import outOfGas from '../assets/bitmoji/library/out-of-gas.webp'
+import redFlag from '../assets/bitmoji/library/red-flag.webp'
 
 /** Poses a story beat can switch to (beat.pose), or a case study can wave goodbye with (farewell). */
 export const poses = {
@@ -50,6 +57,13 @@ export const poses = {
   puppyEyes,      // hopeful, wanting something
   dropMic,        // a closing line that lands
   sleepyCoffee,   // tired, slow start
+  vacation,       // dreaming about a trip
+  confused,       // hands up, question marks
+  srsly,          // seriously?!
+  bruh,           // unimpressed
+  outOfGas,       // drained by a long flow
+  redFlag,        // calling it quits
+  outOfOffice,    // off on holiday
   bye,
   bonVoyage,
   hi,
