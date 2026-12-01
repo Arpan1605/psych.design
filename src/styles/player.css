@@ -403,7 +403,7 @@
 /* ---------- Round icon buttons ---------- */
 .rail {
   position: absolute !important;
-  right: clamp(4.5rem, 6vw, 6rem);
+  right: 10px; /* in the stage’s side gutter, under the next arrow, so it never covers content */
   bottom: 1.25rem;
   z-index: 2 !important;
   display: flex;
@@ -538,7 +538,9 @@
 .grade-sticker { grid-area: st; width: 150px; height: auto; }
 .grade span { font: 400 1.35rem var(--font-tight); color: #e9e2da; }
 .grade-next { margin-top: 0.4rem; background: #f7f0b0; color: #1a1a1a; border: 3px solid #1a1a1a; padding: 0.35rem 0.8rem; font: italic 400 1.05rem var(--font-note); }
+.grade .grade-next span { font: inherit; color: inherit; }
 .insights li { min-height: 1.5em; }
+.touch-only { display: none; }
 .grade strong { font: 800 clamp(4rem, 9vh, 6.5rem) / 1 var(--font-tight); }
 
 /* ---------- Short screens ---------- */
@@ -600,10 +602,16 @@
   .summary { height: auto; grid-template-columns: 1fr; }
   .journey-avatar .avatar { width: 64px !important; height: 64px !important; }
   .journey-bubble { font-size: 0.85rem; max-width: 18ch; }
-  .journey { margin-top: 6.5rem; }
-  .summary-chart { padding-bottom: 170px; }
+  .touch-only { display: inline; }
+  .keys-only { display: none; }
+  .summary { gap: 0.75rem; }
+  .journey { margin-top: 5.25rem; }
+  .summary-chart { padding-bottom: 132px; }
+  .insights { padding: 0.9rem 1.1rem 1rem; }
+  .insights h2 { font-size: 1.3rem; margin: 0.15rem 0 0.4rem; }
+  .insights ol { font-size: 0.95rem; gap: 0.15rem; }
   .journey-thumb { width: 100%; top: calc(100% + 10px); left: 0 !important; }
-  .mini-phone { width: 64px; height: 128px; --mini-scale: 0.215; }
+  .mini-phone { width: 50px; height: 98px; --mini-scale: 0.162; }
   .mini-note p { display: none; }
   .panel-cast .avatar { width: 160px !important; height: 160px !important; }
   .comic .phone { height: 300px; }

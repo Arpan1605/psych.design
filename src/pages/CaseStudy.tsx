@@ -64,9 +64,9 @@ export function CaseStudy() {
     const stage = document.querySelector<HTMLElement>('.comic-stage')
     if (!stage) return
     const t = setTimeout(() => {
-      // the pinned card is always the last thing on a phone layout, so scroll to the end
-      const hasCard = !!stage.querySelector('.pin-card')
-      stage.scrollTo({ top: hasCard ? stage.scrollHeight : 0, behavior: 'smooth' })
+      // a pinned card, or the final grade, is always the last thing on a phone layout, so scroll to the end
+      const hasEnding = !!stage.querySelector('.pin-card, .grade')
+      stage.scrollTo({ top: hasEnding ? stage.scrollHeight : 0, behavior: 'smooth' })
     }, 700)
     return () => clearTimeout(t)
   }, [i])
@@ -275,7 +275,7 @@ export function CaseStudy() {
                       <img src={narrator.grades[grade]} alt="" className="grade-sticker sticker" />
                       <span>Overall experience score</span>
                       <strong style={{ color: psychColor(grade <= 'B' ? 60 : grade === 'C' ? 30 : 10) }}>{grade}</strong>
-                      <p className="grade-next">One last thing, press → to finish</p>
+                      <p className="grade-next">One last thing, <span className="keys-only">press →</span><span className="touch-only">tap</span> to finish</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
