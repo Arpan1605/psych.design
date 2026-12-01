@@ -4,7 +4,7 @@ import { mmt } from './mmt'
 import { HomeScreen, LoginScreen, DoctorScreen, SlotScreen, FormScreen, DoneScreen } from '../screens/booking/screens'
 
 /**
- * Add a case study by appending to this array.
+ * Add a new case study at the start of the caseStudies array at the bottom of this file.
  * Each slide = one screen + one point on the feeling curve.
  * Beats reveal one at a time with the arrow keys.
  */
@@ -116,8 +116,8 @@ export const sampleBooking: CaseStudy = {
     ],
 }
 
-/** Case studies shown on the site, in order. */
-export const caseStudies: CaseStudy[] = [rapido, mmt]
+/** Case studies shown on the site, latest first. The homepage button opens the first one. */
+export const caseStudies: CaseStudy[] = [mmt, rapido]
 
 
 export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug)

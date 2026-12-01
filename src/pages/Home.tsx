@@ -32,7 +32,7 @@ const aiSteps = [
 
 export function Home() {
   const reduce = useReducedMotion()
-  const first = caseStudies[0]
+  const latest = caseStudies[0]
 
   return (
     <div className="home">
@@ -48,7 +48,7 @@ export function Home() {
             through a real flow one screen at a time, tracks the user’s psych level, and shows what I’d fix.
           </p>
           <div className="h-actions">
-            {first && <Link className="h-btn" to={`/case-studies/${first.slug}`}>Start the first case study</Link>}
+            {latest && <Link className="h-btn" to={`/case-studies/${latest.slug}`}>Read the latest case study</Link>}
             <a className="h-btn h-btn--ghost" href="#/ai-workflow" target="_blank" rel="noopener">How I design with AI</a>
           </div>
         </div>
@@ -98,30 +98,35 @@ export function Home() {
           {caseStudies.map((cs) => (
             <li key={cs.slug}>
               <Link to={`/case-studies/${cs.slug}`} className="h-study">
-                <div className="h-study-text">
+                <div className="h-study-top">
+                  {cs.logo && <img src={cs.logo.src} alt={cs.logo.name} className="h-study-logo" width={56} height={56} />}
                   <span className="pill pill--small"><span className="pill-dot" />{cs.category}</span>
+                </div>
+                <MiniJourney start={cs.startPsych} levels={cs.slides.map((s) => s.psych)} />
+                <div className="h-study-text">
                   <h3>{cs.title}</h3>
                   <p className="h-study-tagline">{cs.tagline}</p>
                   <p className="h-study-meta">
-                    <span>Duration: {cs.readingTime}</span>
+                    <span>{cs.readingTime}</span>
                     <span>{cs.slides.length} screens</span>
                     <span>{cs.goals.length} goals</span>
                     {cs.sample && <span className="h-sample">Sample content</span>}
                   </p>
                 </div>
-                <MiniJourney start={cs.startPsych} levels={cs.slides.map((s) => s.psych)} />
               </Link>
             </li>
           ))}
           <li>
             <div className="h-study h-study--soon">
-              <div className="h-study-text">
+              <div className="h-study-top">
                 <span className="pill pill--small pill--violet"><span className="pill-dot" />User psychology</span>
+              </div>
+              <img src={narrator.extras.shush} alt="Arpan with a finger on his lips: it’s a secret for now" className="h-soon-art sticker" />
+              <div className="h-study-text">
                 <h3>The user psychology series</h3>
                 <p className="h-study-tagline">…biases and habits that quietly shape every click.</p>
                 <p className="h-study-meta"><span className="h-soon">Coming soon</span></p>
               </div>
-              <img src={narrator.extras.shush} alt="Arpan with a finger on his lips: it’s a secret for now" className="h-soon-art sticker" />
             </div>
           </li>
         </ul>

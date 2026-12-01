@@ -1,5 +1,6 @@
 import type { CaseStudy } from './types'
 import { shot, shots } from '../screens/Shot'
+import logo from '../assets/logos/rapido.webp'
 import welcome from '../assets/rapido/welcome.webp'
 import home from '../assets/rapido/home.webp'
 import rideOptions from '../assets/rapido/ride-options.webp'
@@ -20,6 +21,7 @@ export const rapido: CaseStudy = {
   slug: 'rapido-trust-while-you-wait',
   title: 'Rapido: two small screens, two big lessons in trust',
   summary: 'Booking an auto to work, screen by screen, and the moment the app chose to show the wait instead of hiding it.',
+  logo: { src: logo, name: 'Rapido' },
   category: 'Mobility UX',
   tagline: '…why showing the invisible process builds trust.',
   persona: { name: 'Arpan', role: 'Daily commuter' },

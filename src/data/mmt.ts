@@ -1,5 +1,6 @@
 import type { CaseStudy } from './types'
 import { shot, shots } from '../screens/Shot'
+import logo from '../assets/logos/makemytrip.webp'
 import home from '../assets/mmt/home.webp'
 import prompts from '../assets/mmt/prompts.webp'
 import askCity from '../assets/mmt/ask-city.webp'
@@ -33,6 +34,7 @@ export const mmt: CaseStudy = {
   slug: 'makemytrip-ai-detour',
   title: 'MakeMyTrip: the AI shortcut that became a detour',
   summary: 'I tried to book a Goa flight with MakeMyTrip’s AI assistant. Seven minutes later I gave up and did it by hand.',
+  logo: { src: logo, name: 'MakeMyTrip' },
   category: 'Travel UX',
   tagline: '…why adding AI isn’t the same as making it easier.',
   persona: { name: 'Arpan', role: 'Planning a Goa trip with friends' },

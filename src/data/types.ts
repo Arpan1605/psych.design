@@ -44,6 +44,8 @@ export interface CaseStudy {
   summary: string
   persona: { name: string; role: string }
   readingTime: string
+  /** app icon shown on the homepage card */
+  logo?: { src: string; name: string }
   /** small pill label on the cover, e.g. 'Healthcare UX' */
   category: string
   /** italic line under the title on the cover */
