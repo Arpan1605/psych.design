@@ -71,7 +71,20 @@ export function CaseStudy() {
     return () => clearTimeout(t)
   }, [i])
   useEffect(() => {
-    document.querySelector<HTMLElement>('.comic-stage')?.scrollTo({ top: 0 })
+    const stage = document.querySelector<HTMLElement>('.comic-stage')
+    if (!stage || stage.scrollTop === 0) return
+    if (!window.matchMedia('(max-width: 820px)').matches) { stage.scrollTo({ top: 0 }); return }
+    // glide back up while the old screen fades out (fade exit is 250ms), so the next screen starts at the top
+    const from = stage.scrollTop, dur = 260
+    let raf = 0, start = -1
+    const step = (now: number) => {
+      if (start < 0) start = now  // start on the first painted frame, so a render stall doesn't skip the motion
+      const t = Math.min((now - start) / dur, 1)
+      stage.scrollTop = from * (1 - t) ** 3  // ease-out
+      if (t < 1) raf = requestAnimationFrame(step)
+    }
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
   }, [curSlide])
 
   if (!cs) return <NotFound />
